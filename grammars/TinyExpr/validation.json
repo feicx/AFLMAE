@@ -1,0 +1,413 @@
+{
+  "accepted": [
+    {
+      "input": "1+2*3",
+      "tokens": [
+        "NUMBER",
+        "BINARY_OP",
+        "NUMBER",
+        "BINARY_OP",
+        "NUMBER"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "sin(1)+pow(2,3)",
+      "tokens": [
+        "FUNC1",
+        "LPAREN",
+        "NUMBER",
+        "RPAREN",
+        "BINARY_OP",
+        "FUNC2",
+        "LPAREN",
+        "NUMBER",
+        "COMMA",
+        "NUMBER",
+        "RPAREN"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "-(.5^2)",
+      "tokens": [
+        "BINARY_OP",
+        "LPAREN",
+        "NUMBER",
+        "BINARY_OP",
+        "NUMBER",
+        "RPAREN"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "9999999999999999999999999999999999999999999999999999999999999999",
+      "tokens": [
+        "NUMBER"
+      ],
+      "accepted": true
+    }
+  ],
+  "lexically_rejected": [
+    {
+      "input_hex": "6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "accepted": false,
+      "reason": "unrecognized token 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' in sample b'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+    },
+    {
+      "input_hex": "3939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939",
+      "accepted": false,
+      "reason": "unrecognized token '99999999999999999999999999999999999999999999999999999999999999999' in sample b'99999999999999999999999999999999999999999999999999999999999999999'"
+    },
+    {
+      "input_hex": "31616263",
+      "accepted": false,
+      "reason": "unrecognized token '1abc' in sample b'1abc'"
+    }
+  ],
+  "syntactically_rejected": [],
+  "teacher_generator_contract": {
+    "status": "passed",
+    "contract": "teacher generateRandomToken(type) followed by serialized Scanner/Trie classification",
+    "independent_generic_token_paths": {
+      "NUMBER": {
+        "hex": "30",
+        "display": "b'0'"
+      }
+    },
+    "keyword_round_trips": [
+      {
+        "value": "+",
+        "token": "BINARY_OP"
+      },
+      {
+        "value": "-",
+        "token": "BINARY_OP"
+      },
+      {
+        "value": "*",
+        "token": "BINARY_OP"
+      },
+      {
+        "value": "/",
+        "token": "BINARY_OP"
+      },
+      {
+        "value": "%",
+        "token": "BINARY_OP"
+      },
+      {
+        "value": "^",
+        "token": "BINARY_OP"
+      },
+      {
+        "value": "(",
+        "token": "LPAREN"
+      },
+      {
+        "value": ")",
+        "token": "RPAREN"
+      },
+      {
+        "value": ",",
+        "token": "COMMA"
+      },
+      {
+        "value": "abs",
+        "token": "FUNC1"
+      },
+      {
+        "value": "acos",
+        "token": "FUNC1"
+      },
+      {
+        "value": "asin",
+        "token": "FUNC1"
+      },
+      {
+        "value": "atan",
+        "token": "FUNC1"
+      },
+      {
+        "value": "ceil",
+        "token": "FUNC1"
+      },
+      {
+        "value": "cos",
+        "token": "FUNC1"
+      },
+      {
+        "value": "cosh",
+        "token": "FUNC1"
+      },
+      {
+        "value": "exp",
+        "token": "FUNC1"
+      },
+      {
+        "value": "fac",
+        "token": "FUNC1"
+      },
+      {
+        "value": "floor",
+        "token": "FUNC1"
+      },
+      {
+        "value": "ln",
+        "token": "FUNC1"
+      },
+      {
+        "value": "log",
+        "token": "FUNC1"
+      },
+      {
+        "value": "log10",
+        "token": "FUNC1"
+      },
+      {
+        "value": "sin",
+        "token": "FUNC1"
+      },
+      {
+        "value": "sinh",
+        "token": "FUNC1"
+      },
+      {
+        "value": "sqrt",
+        "token": "FUNC1"
+      },
+      {
+        "value": "tan",
+        "token": "FUNC1"
+      },
+      {
+        "value": "tanh",
+        "token": "FUNC1"
+      },
+      {
+        "value": "atan2",
+        "token": "FUNC2"
+      },
+      {
+        "value": "ncr",
+        "token": "FUNC2"
+      },
+      {
+        "value": "npr",
+        "token": "FUNC2"
+      },
+      {
+        "value": "pow",
+        "token": "FUNC2"
+      },
+      {
+        "value": "e",
+        "token": "CONSTANT"
+      },
+      {
+        "value": "pi",
+        "token": "CONSTANT"
+      }
+    ],
+    "fsm_trie_collision_audit": [
+      {
+        "value": "+",
+        "fsm_token": "SYMBOL",
+        "trie_token": "BINARY_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "-",
+        "fsm_token": "SYMBOL",
+        "trie_token": "BINARY_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "*",
+        "fsm_token": "SYMBOL",
+        "trie_token": "BINARY_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "/",
+        "fsm_token": "SYMBOL",
+        "trie_token": "BINARY_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "%",
+        "fsm_token": "SYMBOL",
+        "trie_token": "BINARY_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "^",
+        "fsm_token": "SYMBOL",
+        "trie_token": "BINARY_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "(",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LPAREN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ")",
+        "fsm_token": "SYMBOL",
+        "trie_token": "RPAREN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ",",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMMA",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "abs",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "acos",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "asin",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "atan",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "ceil",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "cos",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "cosh",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "exp",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "fac",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "floor",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "ln",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "log",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "log10",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "sin",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "sinh",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "sqrt",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "tan",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "tanh",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC1",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "atan2",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC2",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "ncr",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC2",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "npr",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC2",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "pow",
+        "fsm_token": "IDENT",
+        "trie_token": "FUNC2",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "e",
+        "fsm_token": "IDENT",
+        "trie_token": "CONSTANT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "pi",
+        "fsm_token": "IDENT",
+        "trie_token": "CONSTANT",
+        "fsm_token_referenced_by_token_set": false
+      }
+    ]
+  }
+}

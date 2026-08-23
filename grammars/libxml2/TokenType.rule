@@ -1,0 +1,21 @@
+20
+1 0 WS
+2 1 TEXT
+3 1 TAG_RAW
+4 1 ENTITY_RAW
+5 2 ENTITY 5 &amp; &lt; &gt; &apos; &quot;
+6 2 OPEN_ROOT 1 <root>
+7 2 CLOSE_ROOT 1 </root>
+8 2 SELF_ROOT 1 <root/>
+9 2 OPEN_NODE 1 <node>
+10 2 CLOSE_NODE 1 </node>
+11 2 SELF_NODE 1 <node/>
+12 2 OPEN_ITEM 1 <item>
+13 2 CLOSE_ITEM 1 </item>
+14 2 SELF_ITEM 1 <item/>
+15 2 OPEN_A 1 <a>
+16 2 CLOSE_A 1 </a>
+17 2 SELF_A 1 <a/>
+18 2 OPEN_B 1 <b>
+19 2 CLOSE_B 1 </b>
+20 2 SELF_B 1 <b/>

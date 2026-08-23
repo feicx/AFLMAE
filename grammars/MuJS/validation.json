@@ -1,0 +1,535 @@
+{
+  "accepted": [
+    {
+      "input": "var x=1+2;",
+      "tokens": [
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "NUMBER",
+        "ADD_OP",
+        "NUMBER",
+        "SEMICOLON"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "function f(a,b){return a+b;}var y=f(1,2);",
+      "tokens": [
+        "KW_FUNCTION",
+        "IDENT",
+        "LPAREN",
+        "IDENT",
+        "COMMA",
+        "IDENT",
+        "RPAREN",
+        "LBRACE",
+        "KW_RETURN",
+        "IDENT",
+        "ADD_OP",
+        "IDENT",
+        "SEMICOLON",
+        "RBRACE",
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "IDENT",
+        "LPAREN",
+        "NUMBER",
+        "COMMA",
+        "NUMBER",
+        "RPAREN",
+        "SEMICOLON"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "if(true){var x=\"a\";}else{var x=\"b\";}",
+      "tokens": [
+        "KW_IF",
+        "LPAREN",
+        "KW_TRUE",
+        "RPAREN",
+        "LBRACE",
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "STRING",
+        "SEMICOLON",
+        "RBRACE",
+        "KW_ELSE",
+        "LBRACE",
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "STRING",
+        "SEMICOLON",
+        "RBRACE"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "var s='a\"b\\'c';var t=\"a'b\\\"c\";",
+      "tokens": [
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "STRING",
+        "SEMICOLON",
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "STRING",
+        "SEMICOLON"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "var u=\"你好🌍\";",
+      "tokens": [
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "STRING",
+        "SEMICOLON"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "var aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=9999999999999999999999999999999999999999999999999999999999999999;",
+      "tokens": [
+        "KW_VAR",
+        "IDENT",
+        "ASSIGN",
+        "NUMBER",
+        "SEMICOLON"
+      ],
+      "accepted": true
+    }
+  ],
+  "lexically_rejected": [
+    {
+      "input_hex": "7661722061616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613d313b",
+      "accepted": false,
+      "reason": "unrecognized token 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=1;' in sample b'var aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=1;'"
+    },
+    {
+      "input_hex": "766172206e3d39393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393b",
+      "accepted": false,
+      "reason": "unrecognized token '99999999999999999999999999999999999999999999999999999999999999999;' in sample b'var n=99999999999999999999999999999999999999999999999999999999999999999;'"
+    },
+    {
+      "input_hex": "766172206e3d316162633b",
+      "accepted": false,
+      "reason": "unrecognized token '1abc;' in sample b'var n=1abc;'"
+    },
+    {
+      "input_hex": "76617220733d27616263223b",
+      "accepted": false,
+      "reason": "unrecognized token '\\'abc\";' in sample b'var s=\\'abc\";'"
+    },
+    {
+      "input_hex": "76617220733d22616263273b",
+      "accepted": false,
+      "reason": "unrecognized token '\"abc\\';' in sample b'var s=\"abc\\';'"
+    },
+    {
+      "input_hex": "76617220733d226261645c71223b",
+      "accepted": false,
+      "reason": "missing FSM edge state=4 byte=113 sample=b'var s=\"bad\\\\q\";'"
+    },
+    {
+      "input_hex": "76617220733d22c0af223b",
+      "accepted": false,
+      "reason": "missing FSM edge state=3 byte=192 sample=b'var s=\"\\xc0\\xaf\";'"
+    },
+    {
+      "input_hex": "76617220733d22e282223b",
+      "accepted": false,
+      "reason": "missing FSM edge state=538 byte=34 sample=b'var s=\"\\xe2\\x82\";'"
+    }
+  ],
+  "syntactically_rejected": [],
+  "teacher_generator_contract": {
+    "status": "passed",
+    "contract": "teacher generateRandomToken(type) followed by serialized Scanner/Trie classification",
+    "independent_generic_token_paths": {
+      "NUMBER": {
+        "hex": "30",
+        "display": "b'0'"
+      },
+      "STRING": {
+        "hex": "2222",
+        "display": "b'\"\"'"
+      },
+      "IDENT": {
+        "hex": "24",
+        "display": "b'$'"
+      }
+    },
+    "keyword_round_trips": [
+      {
+        "value": "var",
+        "token": "KW_VAR"
+      },
+      {
+        "value": "if",
+        "token": "KW_IF"
+      },
+      {
+        "value": "else",
+        "token": "KW_ELSE"
+      },
+      {
+        "value": "while",
+        "token": "KW_WHILE"
+      },
+      {
+        "value": "return",
+        "token": "KW_RETURN"
+      },
+      {
+        "value": "function",
+        "token": "KW_FUNCTION"
+      },
+      {
+        "value": "break",
+        "token": "KW_BREAK"
+      },
+      {
+        "value": "continue",
+        "token": "KW_CONTINUE"
+      },
+      {
+        "value": "true",
+        "token": "KW_TRUE"
+      },
+      {
+        "value": "false",
+        "token": "KW_FALSE"
+      },
+      {
+        "value": "null",
+        "token": "KW_NULL"
+      },
+      {
+        "value": "(",
+        "token": "LPAREN"
+      },
+      {
+        "value": ")",
+        "token": "RPAREN"
+      },
+      {
+        "value": "{",
+        "token": "LBRACE"
+      },
+      {
+        "value": "}",
+        "token": "RBRACE"
+      },
+      {
+        "value": "[",
+        "token": "LBRACKET"
+      },
+      {
+        "value": "]",
+        "token": "RBRACKET"
+      },
+      {
+        "value": ";",
+        "token": "SEMICOLON"
+      },
+      {
+        "value": ",",
+        "token": "COMMA"
+      },
+      {
+        "value": "=",
+        "token": "ASSIGN"
+      },
+      {
+        "value": "+",
+        "token": "ADD_OP"
+      },
+      {
+        "value": "-",
+        "token": "ADD_OP"
+      },
+      {
+        "value": "*",
+        "token": "MUL_OP"
+      },
+      {
+        "value": "/",
+        "token": "MUL_OP"
+      },
+      {
+        "value": "%",
+        "token": "MUL_OP"
+      },
+      {
+        "value": "==",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": "!=",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": "===",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": "!==",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": "<",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": "<=",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": ">",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": ">=",
+        "token": "COMPARE_OP"
+      },
+      {
+        "value": "&&",
+        "token": "LOGIC_OP"
+      },
+      {
+        "value": "||",
+        "token": "LOGIC_OP"
+      },
+      {
+        "value": "!",
+        "token": "NOT"
+      }
+    ],
+    "fsm_trie_collision_audit": [
+      {
+        "value": "var",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_VAR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "if",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_IF",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "else",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_ELSE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "while",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_WHILE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "return",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_RETURN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "function",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_FUNCTION",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "break",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_BREAK",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "continue",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_CONTINUE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "true",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_TRUE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "false",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_FALSE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "null",
+        "fsm_token": "KEYWORD_RAW",
+        "trie_token": "KW_NULL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "(",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LPAREN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ")",
+        "fsm_token": "SYMBOL",
+        "trie_token": "RPAREN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "{",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LBRACE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "}",
+        "fsm_token": "SYMBOL",
+        "trie_token": "RBRACE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "[",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LBRACKET",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "]",
+        "fsm_token": "SYMBOL",
+        "trie_token": "RBRACKET",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ";",
+        "fsm_token": "SYMBOL",
+        "trie_token": "SEMICOLON",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ",",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMMA",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "=",
+        "fsm_token": "SYMBOL",
+        "trie_token": "ASSIGN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "+",
+        "fsm_token": "SYMBOL",
+        "trie_token": "ADD_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "-",
+        "fsm_token": "SYMBOL",
+        "trie_token": "ADD_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "*",
+        "fsm_token": "SYMBOL",
+        "trie_token": "MUL_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "/",
+        "fsm_token": "SYMBOL",
+        "trie_token": "MUL_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "%",
+        "fsm_token": "SYMBOL",
+        "trie_token": "MUL_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "==",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "!=",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "===",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "!==",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<=",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ">",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ">=",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMPARE_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "&&",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LOGIC_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "||",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LOGIC_OP",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "!",
+        "fsm_token": "SYMBOL",
+        "trie_token": "NOT",
+        "fsm_token_referenced_by_token_set": false
+      }
+    ]
+  }
+}

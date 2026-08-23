@@ -1,0 +1,15 @@
+14
+1 1 LITERAL
+2 1 CHARCLASS
+3 1 ESC_RAW
+4 2 ESC_LITERAL 16 \\ \| \( \) \[ \] \{ \} \. \* \+ \? \^ \$ \- \/
+5 1 SYMBOL
+6 2 QUANT 3 * + ?
+7 2 ALT 1 |
+8 2 LPAREN 1 (
+9 2 RPAREN 1 )
+10 2 ANY 1 .
+11 2 ANCHOR 2 ^ $
+12 2 ESC_CLASS 11 \d \D \w \W \s \S \h \H \R \N \X
+13 2 ESC_ANCHOR 6 \A \Z \z \G \b \B
+14 2 ESC_CHAR 7 \t \n \r \f \v \a \e

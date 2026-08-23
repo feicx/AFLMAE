@@ -1,0 +1,117 @@
+{
+  "status": "design-time consistency checks passed",
+  "runtime_note": "Run AFLMAE Scanner/Parser/Generator round-trip validation before experiments.",
+  "accepted": [
+    {
+      "input": "digraph G{a->b;}",
+      "tokens": [
+        "KW_DIGRAPH",
+        "SEP",
+        "IDENT",
+        "LBRACE",
+        "IDENT",
+        "ARROW",
+        "IDENT",
+        "SEMICOLON",
+        "RBRACE"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "strict digraph{subgraph cluster{a;b;};a->b[color=red];}",
+      "tokens": [
+        "KW_STRICT",
+        "SEP",
+        "KW_DIGRAPH",
+        "LBRACE",
+        "KW_SUBGRAPH",
+        "SEP",
+        "IDENT",
+        "LBRACE",
+        "IDENT",
+        "SEMICOLON",
+        "IDENT",
+        "SEMICOLON",
+        "RBRACE",
+        "SEMICOLON",
+        "IDENT",
+        "ARROW",
+        "IDENT",
+        "LBRACKET",
+        "NODE_ATTR",
+        "EQUAL",
+        "ENUM_VALUE",
+        "RBRACKET",
+        "SEMICOLON",
+        "RBRACE"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "digraph{graph[rankdir=LR];node[shape=box];a:out->b:n;}",
+      "tokens": [
+        "KW_DIGRAPH",
+        "LBRACE",
+        "KW_GRAPH",
+        "LBRACKET",
+        "GRAPH_ATTR",
+        "EQUAL",
+        "ENUM_VALUE",
+        "RBRACKET",
+        "SEMICOLON",
+        "KW_NODE",
+        "LBRACKET",
+        "NODE_ATTR",
+        "EQUAL",
+        "ENUM_VALUE",
+        "RBRACKET",
+        "SEMICOLON",
+        "IDENT",
+        "COLON",
+        "IDENT",
+        "ARROW",
+        "IDENT",
+        "COLON",
+        "COMPASS",
+        "SEMICOLON",
+        "RBRACE"
+      ],
+      "accepted": true
+    }
+  ],
+  "rejected": [
+    {
+      "input": "graph{a--b;}",
+      "tokens": [],
+      "accepted": false,
+      "reason": "lexical: lexical rejection at byte 7: b'--b;}'"
+    },
+    {
+      "input": "digraph{a->b}",
+      "tokens": [
+        "KW_DIGRAPH",
+        "LBRACE",
+        "IDENT",
+        "ARROW",
+        "IDENT",
+        "RBRACE"
+      ],
+      "accepted": false,
+      "reason": "syntactic"
+    },
+    {
+      "input": "digraph{a->b;]",
+      "tokens": [
+        "KW_DIGRAPH",
+        "LBRACE",
+        "IDENT",
+        "ARROW",
+        "IDENT",
+        "SEMICOLON",
+        "RBRACKET"
+      ],
+      "accepted": false,
+      "reason": "syntactic"
+    }
+  ]
+}

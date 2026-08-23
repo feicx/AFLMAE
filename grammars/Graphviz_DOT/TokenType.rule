@@ -1,0 +1,26 @@
+25
+1 1 SEP
+2 1 IDENT
+3 1 NUMBER
+4 1 QSTRING
+5 1 SYMBOL_RAW
+6 2 KW_STRICT 1 strict
+7 2 KW_DIGRAPH 1 digraph
+8 2 KW_SUBGRAPH 1 subgraph
+9 2 KW_GRAPH 1 graph
+10 2 KW_NODE 1 node
+11 2 KW_EDGE 1 edge
+12 2 LBRACE 1 {
+13 2 RBRACE 1 }
+14 2 LBRACKET 1 [
+15 2 RBRACKET 1 ]
+16 2 SEMICOLON 1 ;
+17 2 COMMA 1 ,
+18 2 EQUAL 1 =
+19 2 COLON 1 :
+20 2 ARROW 1 ->
+21 2 GRAPH_ATTR 5 rankdir bgcolor label nodesep ranksep
+22 2 NODE_ATTR 5 shape color style width height
+23 2 EDGE_ATTR 5 weight minlen constraint arrowhead penwidth
+24 2 ENUM_VALUE 14 LR RL TB BT red blue green box ellipse filled dashed solid true false
+25 2 COMPASS 9 n ne e se s sw w nw c

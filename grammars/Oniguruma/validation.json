@@ -1,0 +1,635 @@
+{
+  "accepted": [
+    {
+      "input": "a(b|c)*",
+      "tokens": [
+        "LITERAL",
+        "LPAREN",
+        "LITERAL",
+        "ALT",
+        "LITERAL",
+        "RPAREN",
+        "QUANT"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "^[a-z]+\\d{2,4}$",
+      "tokens": [
+        "ANCHOR",
+        "CHARCLASS",
+        "QUANT",
+        "ESC_CLASS",
+        "QUANT",
+        "ANCHOR"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "(foo|bar)?",
+      "tokens": [
+        "LPAREN",
+        "LITERAL",
+        "LITERAL",
+        "LITERAL",
+        "ALT",
+        "LITERAL",
+        "LITERAL",
+        "LITERAL",
+        "RPAREN",
+        "QUANT"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "文字[éß]{2,100}",
+      "tokens": [
+        "LITERAL",
+        "LITERAL",
+        "CHARCLASS",
+        "QUANT"
+      ],
+      "accepted": true
+    }
+  ],
+  "lexically_rejected": [
+    {
+      "input_hex": "80",
+      "accepted": false,
+      "reason": "missing FSM edge state=1 byte=128 sample=b'\\x80'"
+    },
+    {
+      "input_hex": "c0af",
+      "accepted": false,
+      "reason": "missing FSM edge state=1 byte=192 sample=b'\\xc0\\xaf'"
+    },
+    {
+      "input_hex": "5beda0805d",
+      "accepted": false,
+      "reason": "missing FSM edge state=38 byte=160 sample=b'[\\xed\\xa0\\x80]'"
+    },
+    {
+      "input_hex": "5ce282",
+      "accepted": false,
+      "reason": "unrecognized token '\\\\â\\x82' in sample b'\\\\\\xe2\\x82'"
+    },
+    {
+      "input_hex": "617b313233343536377d",
+      "accepted": false,
+      "reason": "unrecognized token '{1234567}' in sample b'a{1234567}'"
+    },
+    {
+      "input_hex": "617b312c313233343536377d",
+      "accepted": false,
+      "reason": "unrecognized token '{1,1234567}' in sample b'a{1,1234567}'"
+    },
+    {
+      "input_hex": "5b5d",
+      "accepted": false,
+      "reason": "missing FSM edge state=3 byte=93 sample=b'[]'"
+    },
+    {
+      "input_hex": "5b5b5d",
+      "accepted": false,
+      "reason": "missing FSM edge state=3 byte=91 sample=b'[[]'"
+    }
+  ],
+  "syntactically_rejected": [
+    {
+      "input_hex": "5c49",
+      "tokens": [
+        "ESC_RAW"
+      ],
+      "accepted": false
+    },
+    {
+      "input_hex": "5c39",
+      "tokens": [
+        "ESC_RAW"
+      ],
+      "accepted": false
+    },
+    {
+      "input_hex": "5c6f",
+      "tokens": [
+        "ESC_RAW"
+      ],
+      "accepted": false
+    },
+    {
+      "input_hex": "5c4f",
+      "tokens": [
+        "ESC_RAW"
+      ],
+      "accepted": false
+    }
+  ],
+  "teacher_generator_contract": {
+    "status": "passed",
+    "contract": "teacher generateRandomToken(type) followed by serialized Scanner/Trie classification",
+    "independent_generic_token_paths": {
+      "LITERAL": {
+        "hex": "20",
+        "display": "b' '"
+      },
+      "CHARCLASS": {
+        "hex": "5b205d",
+        "display": "b'[ ]'"
+      }
+    },
+    "keyword_round_trips": [
+      {
+        "value": "\\\\",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\|",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\(",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\)",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\[",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\]",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\{",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\}",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\.",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\*",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\+",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\?",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\^",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\$",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\-",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "\\/",
+        "token": "ESC_LITERAL"
+      },
+      {
+        "value": "*",
+        "token": "QUANT"
+      },
+      {
+        "value": "+",
+        "token": "QUANT"
+      },
+      {
+        "value": "?",
+        "token": "QUANT"
+      },
+      {
+        "value": "|",
+        "token": "ALT"
+      },
+      {
+        "value": "(",
+        "token": "LPAREN"
+      },
+      {
+        "value": ")",
+        "token": "RPAREN"
+      },
+      {
+        "value": ".",
+        "token": "ANY"
+      },
+      {
+        "value": "^",
+        "token": "ANCHOR"
+      },
+      {
+        "value": "$",
+        "token": "ANCHOR"
+      },
+      {
+        "value": "\\d",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\D",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\w",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\W",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\s",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\S",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\h",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\H",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\R",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\N",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\X",
+        "token": "ESC_CLASS"
+      },
+      {
+        "value": "\\A",
+        "token": "ESC_ANCHOR"
+      },
+      {
+        "value": "\\Z",
+        "token": "ESC_ANCHOR"
+      },
+      {
+        "value": "\\z",
+        "token": "ESC_ANCHOR"
+      },
+      {
+        "value": "\\G",
+        "token": "ESC_ANCHOR"
+      },
+      {
+        "value": "\\b",
+        "token": "ESC_ANCHOR"
+      },
+      {
+        "value": "\\B",
+        "token": "ESC_ANCHOR"
+      },
+      {
+        "value": "\\t",
+        "token": "ESC_CHAR"
+      },
+      {
+        "value": "\\n",
+        "token": "ESC_CHAR"
+      },
+      {
+        "value": "\\r",
+        "token": "ESC_CHAR"
+      },
+      {
+        "value": "\\f",
+        "token": "ESC_CHAR"
+      },
+      {
+        "value": "\\v",
+        "token": "ESC_CHAR"
+      },
+      {
+        "value": "\\a",
+        "token": "ESC_CHAR"
+      },
+      {
+        "value": "\\e",
+        "token": "ESC_CHAR"
+      }
+    ],
+    "fsm_trie_collision_audit": [
+      {
+        "value": "\\\\",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\|",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\(",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\)",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\[",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\]",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\{",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\}",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\.",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\*",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\+",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\?",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\^",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\$",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\-",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\/",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_LITERAL",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "*",
+        "fsm_token": "SYMBOL",
+        "trie_token": "QUANT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "+",
+        "fsm_token": "SYMBOL",
+        "trie_token": "QUANT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "?",
+        "fsm_token": "SYMBOL",
+        "trie_token": "QUANT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "|",
+        "fsm_token": "SYMBOL",
+        "trie_token": "ALT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "(",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LPAREN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ")",
+        "fsm_token": "SYMBOL",
+        "trie_token": "RPAREN",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ".",
+        "fsm_token": "SYMBOL",
+        "trie_token": "ANY",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "^",
+        "fsm_token": "SYMBOL",
+        "trie_token": "ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "$",
+        "fsm_token": "SYMBOL",
+        "trie_token": "ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\d",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\D",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\w",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\W",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\s",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\S",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\h",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\H",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\R",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\N",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\X",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CLASS",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\A",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\Z",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\z",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\G",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\b",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\B",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_ANCHOR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\t",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CHAR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\n",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CHAR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\r",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CHAR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\f",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CHAR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\v",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CHAR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\a",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CHAR",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "\\e",
+        "fsm_token": "ESC_RAW",
+        "trie_token": "ESC_CHAR",
+        "fsm_token_referenced_by_token_set": false
+      }
+    ]
+  }
+}

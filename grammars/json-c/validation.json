@@ -1,0 +1,244 @@
+{
+  "accepted": [
+    {
+      "input": "{\"a\":[1,true,null]}",
+      "tokens": [
+        "LBRACE",
+        "STRING",
+        "COLON",
+        "LBRACKET",
+        "NUMBER",
+        "COMMA",
+        "TRUE",
+        "COMMA",
+        "NULL",
+        "RBRACKET",
+        "RBRACE"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "[\"x\",-0.25e+2,{}]",
+      "tokens": [
+        "LBRACKET",
+        "STRING",
+        "COMMA",
+        "NUMBER",
+        "COMMA",
+        "LBRACE",
+        "RBRACE",
+        "RBRACKET"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "\"top-level\"",
+      "tokens": [
+        "STRING"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "{\"文字\":\"你好🌍\",\"escaped\":\"\\\"quote\\\"\"}",
+      "tokens": [
+        "LBRACE",
+        "STRING",
+        "COLON",
+        "STRING",
+        "COMMA",
+        "STRING",
+        "COLON",
+        "STRING",
+        "RBRACE"
+      ],
+      "accepted": true
+    }
+  ],
+  "lexically_rejected": [
+    {
+      "input_hex": "228022",
+      "accepted": false,
+      "reason": "missing FSM edge state=3 byte=128 sample=b'\"\\x80\"'"
+    },
+    {
+      "input_hex": "22c0af22",
+      "accepted": false,
+      "reason": "missing FSM edge state=3 byte=192 sample=b'\"\\xc0\\xaf\"'"
+    },
+    {
+      "input_hex": "22e0808022",
+      "accepted": false,
+      "reason": "missing FSM edge state=589 byte=128 sample=b'\"\\xe0\\x80\\x80\"'"
+    },
+    {
+      "input_hex": "22eda08022",
+      "accepted": false,
+      "reason": "missing FSM edge state=591 byte=160 sample=b'\"\\xed\\xa0\\x80\"'"
+    },
+    {
+      "input_hex": "22f490808022",
+      "accepted": false,
+      "reason": "missing FSM edge state=595 byte=144 sample=b'\"\\xf4\\x90\\x80\\x80\"'"
+    },
+    {
+      "input_hex": "22e4b822",
+      "accepted": false,
+      "reason": "missing FSM edge state=592 byte=34 sample=b'\"\\xe4\\xb8\"'"
+    },
+    {
+      "input_hex": "226261645c7122",
+      "accepted": false,
+      "reason": "missing FSM edge state=4 byte=113 sample=b'\"bad\\\\q\"'"
+    },
+    {
+      "input_hex": "6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+      "accepted": false,
+      "reason": "unrecognized token 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' in sample b'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+    },
+    {
+      "input_hex": "3939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939",
+      "accepted": false,
+      "reason": "unrecognized token '99999999999999999999999999999999999999999999999999999999999999999' in sample b'99999999999999999999999999999999999999999999999999999999999999999'"
+    },
+    {
+      "input_hex": "3031",
+      "accepted": false,
+      "reason": "unrecognized token '01' in sample b'01'"
+    },
+    {
+      "input_hex": "31616263",
+      "accepted": false,
+      "reason": "unrecognized token '1abc' in sample b'1abc'"
+    }
+  ],
+  "syntactically_rejected": [
+    {
+      "input_hex": "41226e6f742d612d6a736f6e2d737472696e6722",
+      "tokens": [
+        "IDENT",
+        "STRING"
+      ],
+      "accepted": false
+    },
+    {
+      "input_hex": "7b2278223a46226e6f742d612d6a736f6e2d76616c7565227d",
+      "tokens": [
+        "LBRACE",
+        "STRING",
+        "COLON",
+        "IDENT",
+        "STRING",
+        "RBRACE"
+      ],
+      "accepted": false
+    }
+  ],
+  "teacher_generator_contract": {
+    "status": "passed",
+    "contract": "teacher generateRandomToken(type) followed by serialized Scanner/Trie classification",
+    "independent_generic_token_paths": {
+      "NUMBER": {
+        "hex": "30",
+        "display": "b'0'"
+      },
+      "STRING": {
+        "hex": "2222",
+        "display": "b'\"\"'"
+      }
+    },
+    "keyword_round_trips": [
+      {
+        "value": "{",
+        "token": "LBRACE"
+      },
+      {
+        "value": "}",
+        "token": "RBRACE"
+      },
+      {
+        "value": "[",
+        "token": "LBRACKET"
+      },
+      {
+        "value": "]",
+        "token": "RBRACKET"
+      },
+      {
+        "value": ":",
+        "token": "COLON"
+      },
+      {
+        "value": ",",
+        "token": "COMMA"
+      },
+      {
+        "value": "true",
+        "token": "TRUE"
+      },
+      {
+        "value": "false",
+        "token": "FALSE"
+      },
+      {
+        "value": "null",
+        "token": "NULL"
+      }
+    ],
+    "fsm_trie_collision_audit": [
+      {
+        "value": "{",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LBRACE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "}",
+        "fsm_token": "SYMBOL",
+        "trie_token": "RBRACE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "[",
+        "fsm_token": "SYMBOL",
+        "trie_token": "LBRACKET",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "]",
+        "fsm_token": "SYMBOL",
+        "trie_token": "RBRACKET",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ":",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COLON",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": ",",
+        "fsm_token": "SYMBOL",
+        "trie_token": "COMMA",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "true",
+        "fsm_token": "IDENT",
+        "trie_token": "TRUE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "false",
+        "fsm_token": "IDENT",
+        "trie_token": "FALSE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "null",
+        "fsm_token": "IDENT",
+        "trie_token": "NULL",
+        "fsm_token_referenced_by_token_set": false
+      }
+    ]
+  }
+}

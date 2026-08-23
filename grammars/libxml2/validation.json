@@ -1,0 +1,287 @@
+{
+  "accepted": [
+    {
+      "input": "<root/>",
+      "tokens": [
+        "SELF_ROOT"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "<root><node>text&amp;more</node><item/></root>",
+      "tokens": [
+        "OPEN_ROOT",
+        "OPEN_NODE",
+        "TEXT",
+        "ENTITY",
+        "TEXT",
+        "CLOSE_NODE",
+        "SELF_ITEM",
+        "CLOSE_ROOT"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "<a><b/></a>",
+      "tokens": [
+        "OPEN_A",
+        "SELF_B",
+        "CLOSE_A"
+      ],
+      "accepted": true
+    },
+    {
+      "input": "<root>你好🌍 &amp; café</root>",
+      "tokens": [
+        "OPEN_ROOT",
+        "TEXT",
+        "ENTITY",
+        "TEXT",
+        "CLOSE_ROOT"
+      ],
+      "accepted": true
+    }
+  ],
+  "lexically_rejected": [
+    {
+      "input_hex": "3c726f6f743e803c2f726f6f743e",
+      "accepted": false,
+      "reason": "missing FSM edge state=4 byte=128 sample=b'<root>\\x80</root>'"
+    },
+    {
+      "input_hex": "3c726f6f743ef49080803c2f726f6f743e",
+      "accepted": false,
+      "reason": "missing FSM edge state=59 byte=144 sample=b'<root>\\xf4\\x90\\x80\\x80</root>'"
+    },
+    {
+      "input_hex": "3c726f6f743ee4b83c2f726f6f743e",
+      "accepted": false,
+      "reason": "missing FSM edge state=56 byte=60 sample=b'<root>\\xe4\\xb8</root>'"
+    },
+    {
+      "input_hex": "3c61616161616161616161616161616161616161616161616161616161616161613e",
+      "accepted": false,
+      "reason": "unrecognized token '<aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>' in sample b'<aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>'"
+    },
+    {
+      "input_hex": "26616161616161616161616161616161613b",
+      "accepted": false,
+      "reason": "unrecognized token '&aaaaaaaaaaaaaaaa;' in sample b'&aaaaaaaaaaaaaaaa;'"
+    }
+  ],
+  "syntactically_rejected": [],
+  "teacher_generator_contract": {
+    "status": "passed",
+    "contract": "teacher generateRandomToken(type) followed by serialized Scanner/Trie classification",
+    "independent_generic_token_paths": {
+      "TEXT": {
+        "hex": "21",
+        "display": "b'!'"
+      }
+    },
+    "keyword_round_trips": [
+      {
+        "value": "&amp;",
+        "token": "ENTITY"
+      },
+      {
+        "value": "&lt;",
+        "token": "ENTITY"
+      },
+      {
+        "value": "&gt;",
+        "token": "ENTITY"
+      },
+      {
+        "value": "&apos;",
+        "token": "ENTITY"
+      },
+      {
+        "value": "&quot;",
+        "token": "ENTITY"
+      },
+      {
+        "value": "<root>",
+        "token": "OPEN_ROOT"
+      },
+      {
+        "value": "</root>",
+        "token": "CLOSE_ROOT"
+      },
+      {
+        "value": "<root/>",
+        "token": "SELF_ROOT"
+      },
+      {
+        "value": "<node>",
+        "token": "OPEN_NODE"
+      },
+      {
+        "value": "</node>",
+        "token": "CLOSE_NODE"
+      },
+      {
+        "value": "<node/>",
+        "token": "SELF_NODE"
+      },
+      {
+        "value": "<item>",
+        "token": "OPEN_ITEM"
+      },
+      {
+        "value": "</item>",
+        "token": "CLOSE_ITEM"
+      },
+      {
+        "value": "<item/>",
+        "token": "SELF_ITEM"
+      },
+      {
+        "value": "<a>",
+        "token": "OPEN_A"
+      },
+      {
+        "value": "</a>",
+        "token": "CLOSE_A"
+      },
+      {
+        "value": "<a/>",
+        "token": "SELF_A"
+      },
+      {
+        "value": "<b>",
+        "token": "OPEN_B"
+      },
+      {
+        "value": "</b>",
+        "token": "CLOSE_B"
+      },
+      {
+        "value": "<b/>",
+        "token": "SELF_B"
+      }
+    ],
+    "fsm_trie_collision_audit": [
+      {
+        "value": "&amp;",
+        "fsm_token": "ENTITY_RAW",
+        "trie_token": "ENTITY",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "&lt;",
+        "fsm_token": "ENTITY_RAW",
+        "trie_token": "ENTITY",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "&gt;",
+        "fsm_token": "ENTITY_RAW",
+        "trie_token": "ENTITY",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "&apos;",
+        "fsm_token": "ENTITY_RAW",
+        "trie_token": "ENTITY",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "&quot;",
+        "fsm_token": "ENTITY_RAW",
+        "trie_token": "ENTITY",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<root>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "OPEN_ROOT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "</root>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "CLOSE_ROOT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<root/>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "SELF_ROOT",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<node>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "OPEN_NODE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "</node>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "CLOSE_NODE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<node/>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "SELF_NODE",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<item>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "OPEN_ITEM",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "</item>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "CLOSE_ITEM",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<item/>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "SELF_ITEM",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<a>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "OPEN_A",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "</a>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "CLOSE_A",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<a/>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "SELF_A",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<b>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "OPEN_B",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "</b>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "CLOSE_B",
+        "fsm_token_referenced_by_token_set": false
+      },
+      {
+        "value": "<b/>",
+        "fsm_token": "TAG_RAW",
+        "trie_token": "SELF_B",
+        "fsm_token_referenced_by_token_set": false
+      }
+    ]
+  }
+}
