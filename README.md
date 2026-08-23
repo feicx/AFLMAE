@@ -212,10 +212,7 @@ recompilation is needed to change parameters — just set them before running.
 | `AFLMAE_GAMMA` | int | `5` | Elite randomized selection range (top-gamma candidates) |
 | `AFLMAE_P` | int | `3` | Complete population-pair rounds per generation. Values `1–5` are recommended but not clamped |
 | `AFLMAE_MU` | int | `10` | Apprentice tabu measured in completed PR pairs |
-| `AFLMAE_MU_COOL` | int | `10` | Deprecated compatibility alias for `AFLMAE_MU` |
 | `AFLMAE_KPOP` | int | `8` | Master/apprentice and bridge capacity |
-| `AFLMAE_NCYCLE` | int | `10` | Corpus-maintenance interval; this is not the generation count |
-| `AFLMAE_DURATION` | int | `30` | Total run time in seconds |
 | `AFLMAE_GEN_TOKEN_MIN` | int | `1` | Minimum token count requested from the Generator |
 | `AFLMAE_GEN_TOKEN_MAX` | int | `500` | Maximum token count requested from the Generator |
 | `AFLMAE_SEED` | integer | `0` | RNG seed; `0` uses the clock |
